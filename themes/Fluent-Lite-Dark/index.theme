@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Fluent-Lite-Dark
+Comment=Native Fluent-inspired XFCE theme
+[X-GNOME-Metatheme]
+GtkTheme=Fluent-Lite-Dark
+MetacityTheme=Fluent-Lite-Dark
+IconTheme=Fluent-Lite
