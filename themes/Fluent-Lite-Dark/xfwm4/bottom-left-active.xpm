@@ -1,0 +1,9 @@
+/* XPM */
+static char * image[] = {
+"3 3 2 1",
+"b c #202020",
+"e c #484848",
+"ebb",
+"ebb",
+"eee"
+};
