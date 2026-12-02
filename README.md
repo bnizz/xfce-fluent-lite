@@ -42,6 +42,8 @@ The following are illustrative mockups of the intended layout and colour schemes
 
 **Fluent-Lite Light**
 
+![light](screenshotExamples/light.svg)
+
 **Fluent-Lite Dark**
 
 The taskbar is now designed around a single 48-pixel bottom XFCE panel. It uses expanding separators to approximate centring rather than introducing a custom taskbar process.
