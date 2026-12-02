@@ -1,8 +1,8 @@
 [Icon Theme]
 Name=Fluent-Lite
-Comment=Small original icon overlay
+Comment=Original Fluent-inspired icon overlay; native fallback
 Inherits=Adwaita,hicolor
-Directories=scalable/places,scalable/actions
+Directories=scalable/places,scalable/actions,scalable/apps,scalable/devices,scalable/mimetypes
 
 [scalable/places]
 Size=48
@@ -17,3 +17,24 @@ Type=Scalable
 MinSize=16
 MaxSize=512
 Context=Actions
+
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications
+
+[scalable/devices]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Devices
+
+[scalable/mimetypes]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=MimeTypes

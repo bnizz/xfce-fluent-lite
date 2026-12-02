@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=Fluent-Lite-Cursors
+Comment=Original light pointer set with native fallback
+Inherits=Adwaita
