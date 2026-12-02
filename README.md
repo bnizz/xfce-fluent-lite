@@ -2,49 +2,233 @@
 
 A minimal native XFCE appearance inspired by Windows 11 for Debian XFCE 4.18/4.20 (target, not yet VM-certified). Blue accents, neutral light/dark palettes, 100% scaling, original static assets. No extra runtime packages, daemons, custom compositor, shell replacements, global GTK overrides, or network access. Install from the archive, not an upstream installer.
 
-## Install
+I've progressed **xfce-fluent-lite to v0.4.0**, incorporating the planned improvements to the taskbar, Start menu, icon coverage, cursors, installer and Debian integration.
 
-As your normal user in the XFCE session:
+I've prioritised a more complete implementation over incremental releases, while maintaining the requirement for zero mandatory additional packages on a standard Debian XFCE desktop.
 
-```sh
+**xfce-fluent-lite-0.4.0.tar.gz**
+
+511 KB · 265 archive entriesComplete source, generated assets, installation scripts and documentation.
+
+Development preview
+
+Download xfce-fluent-lite v0.4.0
+
+## **1. What's changed since v0.1.0**
+
+| Feature                       | v0.1.0       | v0.4.0                    |
+| ----------------------------- | ------------ | ------------------------- |
+| Light and dark themes         | Yes          | Refined                   |
+| GTK3 styling                  | Basic        | Expanded                  |
+| GTK4 styling                  | Experimental | Experimental              |
+| XFWM4 decorations             | Yes          | Yes                       |
+| Thunar styling                | Basic        | Expanded icons            |
+| Centred taskbar               | Manual       | Automated profile         |
+| Start menu                    | Manual       | Automated profile         |
+| Whisker Menu                  | Manual       | Optional detection        |
+| Application launchers         | Manual       | Automated                 |
+| Application and file icons    | 8            | 40                        |
+| Mouse cursor assets           | None         | 46                        |
+| Wallpaper activation          | Manual       | Automated where supported |
+| 100% GTK scaling              | Manual       | Automated                 |
+| Configuration backup          | Basic        | Expanded                  |
+| Configuration restoration     | Basic        | Expanded                  |
+| Debian live-build defaults    | Manual       | Automated profile         |
+| Mandatory additional packages | **0**        | **0**                     |
+
+## **2. Intended desktop appearance**
+
+The following are illustrative mockups of the intended layout and colour schemes, not screenshots from an installed XFCE session.
+
+**Fluent-Lite Light**
+
+**Fluent-Lite Dark**
+
+The taskbar is now designed around a single 48-pixel bottom XFCE panel. It uses expanding separators to approximate centring rather than introducing a custom taskbar process.
+
+## **3. Expanded icons and cursors**
+
+Representative icon and cursor designs included in the expanded theme.
+
+The cursor theme includes four native sizes: 24, 32, 48 and 64 pixels. Missing icons and cursor shapes fall back to existing system themes, avoiding the need to ship thousands of additional assets.
+
+## **4. Installation**
+
+Extract the archive:
+
+```
+tar -xzf xfce-fluent-lite-0.4.0.tar.gz
+cd xfce-fluent-lite
+```
+
+### **Install and apply the complete appearance**
+
+For light mode:
+
+```
 ./install.sh --apply light --desktop
 ```
 
-Use `dark` instead of `light` for dark mode. `--desktop` additionally sets the supplied cursor theme, GTK window scaling to 1, window button layout and left-aligned title, and the supplied wallpaper on existing XFDesktop monitor/workspace keys (zoomed; existing wallpaper cycling disabled). If no wallpaper key exists yet, select the supplied image in Desktop Settings. X11 cursor changes may need logout/login. The script does not change DPI, resolution, font, fractional display scaling, keyboard shortcuts, or panel layout.
+Or dark mode:
 
-For theme assets only, run `./install.sh`; for theme/icon activation only use `./install.sh --apply light`. Theme switching: `./apply.sh dark --desktop` or `./apply.sh light --desktop`. Restore original changed properties with `./apply.sh --restore`. The backup retains the values before the first application across subsequent switches; restoring also undoes later manual edits to those same properties. Do not run concurrent apply/restore commands.
+```
+./install.sh --apply dark --desktop
+```
 
-## Optional single bottom panel
+The `--desktop` option now takes care of the GTK theme, window decorations, icons, cursors, GTK scaling, window button arrangement and wallpaper for existing monitor/workspace configurations.
 
-Save your work and log out of XFCE completely. Switch to a text console (e.g. Ctrl+Alt+F3), sign in as the same user, change to the extracted repository directory, then run:
+### **Apply the Windows-style taskbar**
 
-```sh
+Log out of XFCE and switch to a text console, such as Ctrl+Alt+F3. Log in as your normal user and navigate to the extracted directory.
+
+```
 ./layout.sh --apply
 ```
 
-Log in to XFCE again. This replaces the user's panel layout with a 48 px bottom taskbar, approximate centered app group, native Applications Menu, Appfinder and other available standard launchers, icon-only running window list, native system tray, clock, session actions and show desktop. It detects already-installed native volume, power and notification panel plugins; no packages are installed. `--menu whisker` selects Whisker only if already available (native Whisker defaults; select the `fluent-lite-start` icon in its preferences). `--extras none` omits optional plugins. Existing panel XML is backed up; existing launcher directories are not overwritten. Restore with `./layout.sh --restore` from a TTY after logout; newly generated launcher files are archived rather than deleted. Restoring overwrites subsequent changes to the panel layout. The script refuses an active XFCE panel/session/xfconfd to avoid cached XML conflicts; if lingering services prevent use, use a fresh VM/profile or the staging option instead. Do not forcibly kill the daemon. Exact centering is not guaranteed because task buttons and tray widths vary.
+Then log back into XFCE.
 
-## Uninstall and upgrade from 0.1
+I've deliberately kept this step separate because replacing the XFCE panel configuration while it is running can cause configuration conflicts.
 
-Restore the panel while logged out if applied, log in and restore appearance using `./apply.sh --restore`, then `./uninstall.sh`. If applied through the GUI, manually deselect the themes first. If assets have been edited, uninstall/install refuses conflicting files. System-wide installs (`sudo ./install.sh --system`) install assets only; restore settings for affected users before removing system assets (`sudo ./uninstall.sh --system`).
+If Whisker Menu is already installed, you can alternatively use:
 
-For an existing v0.1 installation, use the **old archive's** `apply.sh --restore` (if applied) and `uninstall.sh` first, then install this release. For an old system/staging install use its original `uninstall.sh --system` / `--destdir`. No force-overwrite upgrade is included; this intentionally protects local changes.
+```
+./layout.sh --apply --menu whisker
+```
 
-## Debian live-build
+Otherwise, the native Applications Menu is used.
 
-```sh
-root=/absolute/path/to/project/config/includes.chroot
+### **Switch themes afterwards**
+
+```
+./apply.sh dark --desktop
+```
+
+```
+./apply.sh light --desktop
+```
+
+## **5. Additional dependencies**
+
+**No additional packages should be necessary on a standard Debian XFCE installation.**
+
+| Component                          | Requirement             |
+| ---------------------------------- | ----------------------- |
+| XFCE desktop                       | Existing                |
+| XFCE Panel                         | Existing                |
+| XFWM4                              | Existing                |
+| XFConf                             | Existing                |
+| XFDesktop                          | Existing                |
+| GTK3                               | Existing                |
+| Adwaita and hicolor icon fallbacks | Normally existing       |
+| Whisker Menu                       | Optional                |
+| Python                             | Not required at runtime |
+| Node.js                            | Not required            |
+| Additional GTK engines             | Not required            |
+| Custom background services         | Not required            |
+| Internet access                    | Not required            |
+| Compilation                        | Not required            |
+
+Python and Pillow are only required if you want to regenerate the theme assets during development.
+
+The panel script also detects already-installed native volume, power and notification plugins. It does not install missing ones or attempt to replace them with custom implementations.
+
+## **6. Debian ISO integration**
+
+I've also progressed this aspect beyond the original v0.4.0 scope.
+
+For a Debian live-build project, you can stage the complete theme and fresh-user configuration using three commands:
+
+```
+root=/path/to/project/config/includes.chroot
+
 ./install.sh --destdir "$root"
 ./defaults.sh --destdir "$root" light
 ./layout.sh --destdir "$root"
 ```
 
-The latter two commands are optional and seed a fresh `/etc/skel/.config/xfce4` profile. They refuse existing channel files; merge into your project's defaults manually when necessary. No guessing monitor names: wallpaper selection remains a first-session/configuration task. Live-build user creation must actually copy `/etc/skel`; validate in the target image. Optional panel plugin discovery only works if their desktop definitions exist in the target root at configuration generation time; an empty overlay uses core panel plugins. See `docs/DEBIAN-LIVE.md`.
+This prepares:
 
-## Runtime assumptions and limits
+```
+includes.chroot/
+├── usr/share/
+│   ├── themes/
+│   ├── icons/
+│   └── wallpapers/
+└── etc/skel/.config/xfce4/
+    └── xfconf/xfce-perchannel-xml/
+        ├── xfce4-panel.xml
+        ├── xsettings.xml
+        └── xfwm4.xml
+```
 
-Debian standard XFCE session (GTK3, XFWM4, XFConf, XFDesktop, XFCE panel, common shell/coreutils/diffutils/procps/grep/sed). Standard desktop entries for Appfinder and preferred applications, native tray and applets as already present. Adwaita and hicolor are icon fallback themes, normally installed by GTK/XFCE; without them missing icons depend on the remaining system fallback. This theme adds **zero mandatory packages above a normal Debian XFCE desktop**; it does not turn a minimal bare X session into a desktop. Optional extras are never installed automatically. The cursor theme includes common pointer shapes at four sizes and falls back to Adwaita for others. X11 target; Wayland compositor/window decoration behavior is outside this preview. GTK4 CSS remains experimental; libadwaita and GTK2 apps may not follow the theme. Native XFCE components remain responsible for Wi-Fi, Bluetooth, volume, search and notifications. The launcher and tasklist stay separate, unlike Windows 11. No Microsoft artwork or fonts are shipped.
+There are no additional startup services or build-time downloads.
 
-## Develop/test
+The remaining complication is that XFDesktop associates wallpaper configuration with monitor identifiers. I've avoided hardcoding these identifiers, so wallpaper defaults may still need to be captured from a reference VM for your ISO. The scripts also refuse to overwrite existing skeleton configuration files.
 
-`python3 tools/generate.py && python3 tools/expand_assets.py` regenerates assets (Pillow is a **developer-only** requirement for the latter). Generated static assets are included. `xvfb-run -a python3 tests/check-gtk3.py` validates GTK3 using the actual library; `python3 tests/test-scripts.py` runs isolated script regressions as a normal user. See STATUS.md for validation results and caveats. The public Kali repository remains design inspiration, not a literal fork: direct Git download was unavailable in this environment, so all bundled assets are independently authored. See docs/UPSTREAM.md.
+## **7. Testing completed**
+
+GTK3 stylesheet parsing — all four files
+
+Xcursor loading — all 184 name/size combinations
+
+SVG icon validation
+
+XPM window decoration image decoding
+
+Wallpaper PNG decoding
+
+Shell script syntax validation
+
+Offline installation and repeat installation
+
+Panel configuration XML validation
+
+Existing skeleton conflict protection
+
+Staged asset uninstallation
+
+Full Debian XFCE desktop testing
+
+Actual panel placement and rendering
+
+Live XFConf activation and restoration
+
+GTK4 rendering
+
+Bootable ISO testing
+
+The simulated live-settings regression test timed out in my environment, so I have included the test in the repository but have not marked it as passing.
+
+There is also one continuing limitation concerning the [original Kali Windows 11 repository](https://github.com/Muheebbinnadeem/kali-windows-11-dark-green-theme?utm_source=chatgpt.com): I can inspect its public repository pages, but direct Git downloads are blocked in my development environment. As a result, this remains an independently authored implementation based on its design and functionality rather than a literal fork.
+
+## **8. Project progress**
+
+0.1.0
+
+Standalone theme foundation
+
+0.2.0
+
+Theme refinements
+
+0.3.0
+
+Native taskbar and Start menu
+
+0.4.0
+
+Expanded icons, cursors and installer
+
+0.5.0
+
+Validated Debian ISO integration
+
+1.0.0
+
+Stable, tested release
+
+Implementation milestones, not certification that all functionality has been tested.
+
+I would now consider this sufficiently developed for experimental installation on a disposable Debian XFCE VM or inclusion in a development ISO.
+
+One important note: if you've already installed v0.1.0, restore and uninstall it using its original scripts before installing v0.4.0. I have retained protection against silently overwriting existing or modified theme assets.
