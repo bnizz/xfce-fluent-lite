@@ -52,7 +52,7 @@ The taskbar is now designed around a single 48-pixel bottom XFCE panel. It uses 
 
 ## **3. Expanded icons and cursors**
 
-![icons](screenshotExamples/icon example look.svg)
+![icons](screenshotExamples/iconexamplelook.svg)
 
 Representative icon and cursor designs included in the expanded theme.
 
