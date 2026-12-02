@@ -1,47 +1,50 @@
-# xfce-fluent-lite — 0.1.0 prototype
+# xfce-fluent-lite 0.4.0 (preview)
 
-A minimal, Windows 11-inspired native XFCE appearance for Debian. Neutral light/dark colours, blue accents, static assets, no custom desktop shell or runtime services. This is an independently authored prototype, not a fork or redistribution of either upstream theme. It is ready for a first VM trial, not production validated.
+A minimal native XFCE appearance inspired by Windows 11 for Debian XFCE 4.18/4.20 (target, not yet VM-certified). Blue accents, neutral light/dark palettes, 100% scaling, original static assets. No extra runtime packages, daemons, custom compositor, shell replacements, global GTK overrides, or network access. Install from the archive, not an upstream installer.
 
-## Quick start
+## Install
 
-Extract the release archive and run as the desktop user:
-
-```sh
-./install.sh
-```
-
-Open **Settings → Appearance → Style**, select `Fluent-Lite-Light` or `Fluent-Lite-Dark`, and select `Fluent-Lite` under Icons. In **Settings → Window Manager → Style**, select the matching variant. In Desktop settings, select the matching PNG from `~/.local/share/wallpapers/` (or the equivalent `$XDG_DATA_HOME`). Use the installed default cursor theme. Set display scaling to 1x in Appearance → Settings if necessary (the installer deliberately preserves your existing scale).
-
-Alternatively, from a running XFCE session:
+As your normal user in the XFCE session:
 
 ```sh
-./install.sh --apply light
-./apply.sh dark
-./apply.sh --restore
-./uninstall.sh
+./install.sh --apply light --desktop
 ```
 
-The apply helper changes only three existing scalar XFCE settings (GTK theme, window manager theme, icon theme) and saves their initial values under `$XDG_STATE_HOME/xfce-fluent-lite/previous` (default `~/.local/state/…`). If properties are not initialized, use the GUI. It does not change wallpaper, cursor, scaling or panel. Restore will return those three values to the saved snapshot, even if you changed them subsequently. If you applied manually, deselect the theme before uninstalling. Keep the same release directory to uninstall; modified assets are deliberately left alone. An interrupted install can leave partial assets which require manual cleanup; no existing asset is intentionally overwritten.
+Use `dark` instead of `light` for dark mode. `--desktop` additionally sets the supplied cursor theme, GTK window scaling to 1, window button layout and left-aligned title, and the supplied wallpaper on existing XFDesktop monitor/workspace keys (zoomed; existing wallpaper cycling disabled). If no wallpaper key exists yet, select the supplied image in Desktop Settings. X11 cursor changes may need logout/login. The script does not change DPI, resolution, font, fractional display scaling, keyboard shortcuts, or panel layout.
 
-## System or live-build install
+For theme assets only, run `./install.sh`; for theme/icon activation only use `./install.sh --apply light`. Theme switching: `./apply.sh dark --desktop` or `./apply.sh light --desktop`. Restore original changed properties with `./apply.sh --restore`. The backup retains the values before the first application across subsequent switches; restoring also undoes later manual edits to those same properties. Do not run concurrent apply/restore commands.
+
+## Optional single bottom panel
+
+Save your work and log out of XFCE completely. Switch to a text console (e.g. Ctrl+Alt+F3), sign in as the same user, change to the extracted repository directory, then run:
 
 ```sh
-sudo ./install.sh --system
-# No sudo required for staging into a writable directory:
-./install.sh --destdir "$PWD/config/includes.chroot"
+./layout.sh --apply
 ```
 
-The latter places assets under `config/includes.chroot/usr/share/{themes,icons,wallpapers}`. Installation does not select them for users. See `docs/DEBIAN-LIVE.md` for clean-image defaults and `docs/PANEL.md` for optional native panel layout. No network, apt, compilation, Python or Node needed for installation. Scripts use POSIX sh and standard Debian coreutils/diffutils; apply additionally uses XFCE's existing xfconf-query. No new packages are requested. A functioning XFCE session with its usual GTK runtime and inherited icons is assumed.
+Log in to XFCE again. This replaces the user's panel layout with a 48 px bottom taskbar, approximate centered app group, native Applications Menu, Appfinder and other available standard launchers, icon-only running window list, native system tray, clock, session actions and show desktop. It detects already-installed native volume, power and notification panel plugins; no packages are installed. `--menu whisker` selects Whisker only if already available (native Whisker defaults; select the `fluent-lite-start` icon in its preferences). `--extras none` omits optional plugins. Existing panel XML is backed up; existing launcher directories are not overwritten. Restore with `./layout.sh --restore` from a TTY after logout; newly generated launcher files are archived rather than deleted. Restoring overwrites subsequent changes to the panel layout. The script refuses an active XFCE panel/session/xfconfd to avoid cached XML conflicts; if lingering services prevent use, use a fresh VM/profile or the staging option instead. Do not forcibly kill the daemon. Exact centering is not guaranteed because task buttons and tray widths vary.
 
-## Scope and limitations
+## Uninstall and upgrade from 0.1
 
-- GTK3: original overrides on the embedded Adwaita base; native fallback for widgets not customized. GTK3 CSS parsing tested with a real GTK3 shared library.
-- GTK4: experimental static CSS; GTK4 rendering and parser not tested. Some controls may use default styling. libadwaita, GTK2, Qt and independently themed applications are not targeted.
-- XFWM4: generated 32px flat title bars, original XPM controls including hover and pressed states; loading/rendering not yet tested in XFWM4.
-- Icon overlay: seven original folder/place icons and a custom four-tile Start icon, inherited Adwaita/hicolor for everything else. Not a full Windows icon pack. Existing cursors and fonts intentionally retained. Wallpaper is original abstract blue, not Microsoft's wallpaper.
-- Panel and menu: GTK styling included; native layout and wallpaper are optional manual settings. No new panel plugins required. Whisker Menu is optional only if already installed. Native notification, Wi-Fi, Bluetooth and Appfinder retained.
-- No automatic scaling or system settings changes. No upstream asset imports, proprietary fonts, or Microsoft logos.
+Restore the panel while logged out if applied, log in and restore appearance using `./apply.sh --restore`, then `./uninstall.sh`. If applied through the GUI, manually deselect the themes first. If assets have been edited, uninstall/install refuses conflicting files. System-wide installs (`sudo ./install.sh --system`) install assets only; restore settings for affected users before removing system assets (`sudo ./uninstall.sh --system`).
 
-## Developer workflow
+For an existing v0.1 installation, use the **old archive's** `apply.sh --restore` (if applied) and `uninstall.sh` first, then install this release. For an old system/staging install use its original `uninstall.sh --system` / `--destdir`. No force-overwrite upgrade is included; this intentionally protects local changes.
 
-`python3 tools/generate.py` regenerates static assets without third-party Python libraries (development only). Edit palette and CSS there, regenerate and run tests. `xvfb-run -a python3 tests/check-gtk3.py` parses all GTK3 stylesheets where GTK3/Xvfb are already present. See `STATUS.md`, `docs/UPSTREAM.md`, and `docs/TEST-PLAN.md` for next steps. The original public repositories were inspected on the web but could not be cloned in the build environment, so no claims about their individual asset licences or byte contents are made.
+## Debian live-build
+
+```sh
+root=/absolute/path/to/project/config/includes.chroot
+./install.sh --destdir "$root"
+./defaults.sh --destdir "$root" light
+./layout.sh --destdir "$root"
+```
+
+The latter two commands are optional and seed a fresh `/etc/skel/.config/xfce4` profile. They refuse existing channel files; merge into your project's defaults manually when necessary. No guessing monitor names: wallpaper selection remains a first-session/configuration task. Live-build user creation must actually copy `/etc/skel`; validate in the target image. Optional panel plugin discovery only works if their desktop definitions exist in the target root at configuration generation time; an empty overlay uses core panel plugins. See `docs/DEBIAN-LIVE.md`.
+
+## Runtime assumptions and limits
+
+Debian standard XFCE session (GTK3, XFWM4, XFConf, XFDesktop, XFCE panel, common shell/coreutils/diffutils/procps/grep/sed). Standard desktop entries for Appfinder and preferred applications, native tray and applets as already present. Adwaita and hicolor are icon fallback themes, normally installed by GTK/XFCE; without them missing icons depend on the remaining system fallback. This theme adds **zero mandatory packages above a normal Debian XFCE desktop**; it does not turn a minimal bare X session into a desktop. Optional extras are never installed automatically. The cursor theme includes common pointer shapes at four sizes and falls back to Adwaita for others. X11 target; Wayland compositor/window decoration behavior is outside this preview. GTK4 CSS remains experimental; libadwaita and GTK2 apps may not follow the theme. Native XFCE components remain responsible for Wi-Fi, Bluetooth, volume, search and notifications. The launcher and tasklist stay separate, unlike Windows 11. No Microsoft artwork or fonts are shipped.
+
+## Develop/test
+
+`python3 tools/generate.py && python3 tools/expand_assets.py` regenerates assets (Pillow is a **developer-only** requirement for the latter). Generated static assets are included. `xvfb-run -a python3 tests/check-gtk3.py` validates GTK3 using the actual library; `python3 tests/test-scripts.py` runs isolated script regressions as a normal user. See STATUS.md for validation results and caveats. The public Kali repository remains design inspiration, not a literal fork: direct Git download was unavailable in this environment, so all bundled assets are independently authored. See docs/UPSTREAM.md.

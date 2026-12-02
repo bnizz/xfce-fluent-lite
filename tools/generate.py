@@ -62,6 +62,11 @@ menuitem:disabled {{ color: {muted}; }}
 .xfce4-panel button {{ background-image: none; background-color: transparent; border-color: transparent; border-radius: 5px; color: {fg}; padding: 3px; }}
 .xfce4-panel button:hover {{ background-color: {hover}; }}
 .xfce4-panel button:checked {{ background-color: {selected}; box-shadow: inset 0 -2px {accent}; }}
+.xfce4-panel button:focus {{ outline-color: {accent}; }}
+.xfce4-panel .tasklist button {{ padding: 3px 8px; }}
+#whiskermenu-window {{ background-color: {surface}; color: {fg}; border: 1px solid {border}; }}
+#whiskermenu-window treeview {{ background-color: {surface}; color: {fg}; }}
+#whiskermenu-window treeview:selected {{ background-color: {accent}; color: {onaccent}; }}
 .thunar .sidebar, .thunar .sidebar .view {{ background-color: {bg}; color: {fg}; }}
 .thunar .sidebar .view:selected {{ background-color: {accent}; color: {onaccent}; }}
 '''

@@ -1,19 +1,10 @@
 # Debian live-build integration
 
-From the extracted source tree:
-
 ```sh
-./install.sh --destdir /absolute/path/to/live-build/config/includes.chroot
+root=/absolute/path/to/project/config/includes.chroot
+./install.sh --destdir "$root"
+./defaults.sh --destdir "$root" light
+./layout.sh --destdir "$root"
 ```
 
-This copies static assets only. Do not run the upstream installers in the chroot. No new package list entries are needed for this theme. The target image must already include XFCE and its normal runtime; if a minimal XFCE selection lacks native network/notification/search functionality, the theme neither installs nor replaces that functionality.
-
-For a new image, use the existing project's default-XFCE-settings mechanism. The following are the settings to merge into the clean default profile, not whole replacement XML files:
-
-| xfconf channel | property | value |
-|---|---|---|
-| xsettings | /Net/ThemeName | Fluent-Lite-Light (or Fluent-Lite-Dark) |
-| xsettings | /Net/IconThemeName | Fluent-Lite |
-| xfwm4 | /general/theme | Fluent-Lite-Light (or Fluent-Lite-Dark) |
-
-For XFCE builds exposing /Gdk/WindowScalingFactor, use integer 1 for clean-profile defaults; otherwise select 1x through the Appearance GUI. Avoid forcing DPI or changing monitor configuration. Wallpaper defaults depend on XFDesktop monitor/workspace keys; choose and capture the corresponding settings from the clean reference VM, using `/usr/share/wallpapers/fluent-lite-light.png` or dark equivalent, not a home path. Do not add a session-start service. Depending on your build, default configuration may be seeded via `/etc/skel` or XFCE system defaults; do not overwrite Debian's existing channel files wholesale. Test the actual live user creation flow. See PANEL.md for optional configuration.
+Asset installation and profile seeding are separate. The latter commands write fresh `/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml` files only if absent. Existing defaults require manual merge; do not overwrite unrelated settings. `defaults.sh` sets GTK, icon, XFWM and cursor names, 1x scaling, left title and O|HMC title buttons. `layout.sh` writes a single native panel profile. Standard XFCE runtime and desktop entries must already be in your ISO package list. Optional extra panel plugins are detected only when their desktop definitions exist in the supplied target root (an overlay typically does not contain those). Use the native core profile or merge optional native plugins into your own config when the packages are present. No extra APT requirements from theme. Wallpaper is monitor/workspace specific: set via `./apply.sh light --desktop` in the running user's session, or capture correct `/backdrop/.../last-image` and `image-style=5` defaults from a reference boot. Use `/usr/share/wallpapers/fluent-lite-light.png` or dark. No session startup script is added. Ensure actual live user creation consumes `/etc/skel`. Test first boot in a clean VM with native network, Bluetooth, audio, search and notifications. Staging uninstall removes only assets; remove generated profile files manually after inspecting them if discarding an overlay.
