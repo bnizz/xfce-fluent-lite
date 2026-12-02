@@ -54,5 +54,10 @@ menuitem:disabled { color: #626262; }
 .xfce4-panel button { background-image: none; background-color: transparent; border-color: transparent; border-radius: 5px; color: #202020; padding: 3px; }
 .xfce4-panel button:hover { background-color: #e7e7e7; }
 .xfce4-panel button:checked { background-color: #dbeafe; box-shadow: inset 0 -2px #0067c0; }
+.xfce4-panel button:focus { outline-color: #0067c0; }
+.xfce4-panel .tasklist button { padding: 3px 8px; }
+#whiskermenu-window { background-color: #ffffff; color: #202020; border: 1px solid #d1d1d1; }
+#whiskermenu-window treeview { background-color: #ffffff; color: #202020; }
+#whiskermenu-window treeview:selected { background-color: #0067c0; color: #ffffff; }
 .thunar .sidebar, .thunar .sidebar .view { background-color: #f3f3f3; color: #202020; }
 .thunar .sidebar .view:selected { background-color: #0067c0; color: #ffffff; }
